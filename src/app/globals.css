@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+  --color-accent: #06b6d4;
+  --color-dark: #020617;
+  --color-dark-lighter: #0f172a;
+  --color-glow: rgba(59, 130, 246, 0.5);
+  --color-violet-glow: rgba(139, 92, 246, 0.3);
+  --font-heading: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================
+   DARK THEME (default)
+   ============================ */
+:root,
+[data-theme="dark"] {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --surface: #030712;
+  --surface-elevated: rgba(255, 255, 255, 0.02);
+  --surface-card: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.05);
+  --border-hover: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(59, 130, 246, 0.5);
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-faint: #475569;
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-card-from: rgba(255, 255, 255, 0.05);
+  --glass-card-to: rgba(255, 255, 255, 0.01);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-border-hover: rgba(255, 255, 255, 0.08);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --icon-bg: rgba(255, 255, 255, 0.05);
+  --code-bg: rgba(3, 7, 18, 1);
+  --overlay: rgba(2, 6, 23, 0.8);
+  --avatar-border: #020617;
+  --progress-track: rgba(255, 255, 255, 0.05);
+  --cta-btn-bg: #ffffff;
+  --cta-btn-text: #020617;
+  --cta-btn-hover: #e2e8f0;
+  --cta-btn-shadow: rgba(255, 255, 255, 0.2);
+  --tooltip-bg: rgba(3, 7, 18, 0.5);
+  --ping-opacity: 0.2;
+}
+
+/* ============================
+   LIGHT THEME
+   ============================ */
+[data-theme="light"] {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-elevated: rgba(0, 0, 0, 0.02);
+  --surface-card: rgba(0, 0, 0, 0.03);
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.15);
+  --border-accent: rgba(59, 130, 246, 0.4);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-card-from: rgba(255, 255, 255, 0.8);
+  --glass-card-to: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-hover: rgba(0, 0, 0, 0.12);
+  --shadow-color: rgba(0, 0, 0, 0.06);
+  --icon-bg: rgba(0, 0, 0, 0.04);
+  --code-bg: #f1f5f9;
+  --overlay: rgba(248, 250, 252, 0.85);
+  --avatar-border: #f8fafc;
+  --progress-track: rgba(0, 0, 0, 0.06);
+  --cta-btn-bg: #0f172a;
+  --cta-btn-text: #ffffff;
+  --cta-btn-hover: #1e293b;
+  --cta-btn-shadow: rgba(0, 0, 0, 0.15);
+  --tooltip-bg: rgba(255, 255, 255, 0.9);
+  --ping-opacity: 0.15;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism utility */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px var(--shadow-color);
+}
+
+@utility glass-card {
+  background: linear-gradient(135deg, var(--glass-card-from), var(--glass-card-to));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border-hover);
+}
+
+@utility glow-sm {
+  box-shadow: 0 0 15px -5px var(--color-primary);
+}
+
+@utility glow-md {
+  box-shadow: 0 0 30px -10px var(--color-primary);
+}
+
+@utility text-gradient {
+  background: linear-gradient(to right, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================
+   THEME-AWARE UTILITY CLASSES
+   ============================ */
+
+/* Text colors */
+.theme-text { color: var(--text-primary); transition: color 0.3s ease; }
+.theme-text-secondary { color: var(--text-secondary); transition: color 0.3s ease; }
+.theme-text-muted { color: var(--text-muted); transition: color 0.3s ease; }
+.theme-text-faint { color: var(--text-faint); transition: color 0.3s ease; }
+
+/* Backgrounds */
+.theme-bg { background-color: var(--background); transition: background-color 0.3s ease; }
+.theme-bg-surface { background-color: var(--surface); transition: background-color 0.3s ease; }
+.theme-bg-elevated { background-color: var(--surface-elevated); transition: background-color 0.3s ease; }
+.theme-bg-icon { background-color: var(--icon-bg); transition: background-color 0.3s ease; }
+.theme-bg-code { background-color: var(--code-bg); transition: background-color 0.3s ease; }
+
+/* Borders */
+.theme-border { border-color: var(--border); transition: border-color 0.3s ease; }
+.theme-border-hover { border-color: var(--border-hover); transition: border-color 0.3s ease; }
+
+/* CTA button */
+.theme-cta-btn {
+  background-color: var(--cta-btn-bg);
+  color: var(--cta-btn-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.theme-cta-btn:hover {
+  background-color: var(--cta-btn-hover);
+}
+
+/* Overlay */
+.theme-overlay { background: var(--overlay); }
+
+/* Progress track */
+.theme-progress-track { background-color: var(--progress-track); }
+
+/* Avatar border */
+.theme-avatar-border { border-color: var(--avatar-border); }
+
+/* Shadow */
+.theme-shadow { box-shadow: 0 4px 30px var(--shadow-color); }
+
+/* Glass border interactive */
+.theme-glass-border {
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.3s ease;
+}
+.theme-glass-border:hover {
+  border-color: var(--glass-border-hover);
+}
+
+/* CTA shadow */
+.theme-cta-shadow {
+  box-shadow: 0 0 30px var(--cta-btn-shadow);
+}
+
+/* Tooltip */
+.theme-tooltip-bg { background-color: var(--tooltip-bg); }
+
+/* Ping animation for light theme */
+[data-theme="light"] .theme-ping {
+  opacity: var(--ping-opacity);
 }
